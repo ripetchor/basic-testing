@@ -14,6 +14,10 @@ jest.mock('./index', () => {
 });
 
 describe('partial mocking', () => {
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
   afterAll(() => {
     jest.unmock('./index');
   });

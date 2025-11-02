@@ -10,6 +10,10 @@ jest.mock('fs/promises');
 jest.mock('path');
 
 describe('doStuffByTimeout', () => {
+  afterEach(() => {
+    jest.clearAllMocks();
+  });
+
   beforeAll(() => {
     jest.useFakeTimers();
   });
