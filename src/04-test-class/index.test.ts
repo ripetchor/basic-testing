@@ -1,5 +1,9 @@
 // Uncomment the code below and write your tests
+import { random } from 'lodash';
+
 import { getBankAccount, type BankAccount } from '.';
+
+jest.mock('lodash');
 
 const balance = 100;
 
@@ -11,6 +15,7 @@ beforeEach(() => {
 
 afterEach(() => {
   account = null;
+  jest.clearAllMocks();
 });
 
 describe('BankAccount', () => {
@@ -59,14 +64,24 @@ describe('BankAccount', () => {
   });
 
   test('fetchBalance should return number in case if request did not failed', async () => {
-    // Write your tests here
+    const balance = (random as jest.Mock).mockReturnValue(10);
+
+    expect(account?.fetchBalance()).resolves.toBe(balance());
   });
 
   test('should set new balance if fetchBalance returned number', async () => {
-    // Write your tests here
+    const balance = (random as jest.Mock).mockReturnValue(10);
+
+    await account?.synchronizeBalance();
+
+    expect(account?.fetchBalance()).resolves.toBe(balance());
   });
 
   test('should throw SynchronizationFailedError if fetchBalance returned null', async () => {
-    // Write your tests here
+    (random as jest.Mock).mockReturnValue(0);
+
+    expect(() => account?.synchronizeBalance()).rejects.toThrow(
+      'Synchronization failed',
+    );
   });
 });
